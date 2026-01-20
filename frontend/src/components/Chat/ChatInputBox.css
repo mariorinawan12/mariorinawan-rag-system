@@ -1,0 +1,450 @@
+/* components/Chat/ChatInputBox.css */
+
+.chat-input-container {
+    width: 100%;
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* THE INPUT BOX - visible with border, background */
+.chat-input-box {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-input-box:focus-within {
+    border-color: #d1d1d1;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Textarea */
+.chat-input-textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    max-height: 200px;
+    color: var(--text-primary);
+    min-height: 24px;
+}
+
+.chat-input-textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+.chat-input-textarea:disabled {
+    opacity: 0.6;
+}
+
+/* Actions Row */
+.chat-input-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+/* Action Buttons */
+.chat-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    	color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.chat-action-btn:hover:not(:disabled) {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.chat-action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.chat-action-btn svg {
+    flex-shrink: 0;
+}
+
+/* Right Side */
+.chat-input-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Mode Toggle */
+.mode-toggle.explore-active {
+    background: rgba(52, 199, 89, 0.12);
+    color: #34c759;
+}
+
+.mode-toggle.explore-active:hover:not(:disabled) {
+    background: rgba(52, 199, 89, 0.18);
+    color: #34c759;
+}
+
+/* Web Search Toggle */
+.web-search-toggle.active {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+}
+
+.web-search-toggle.active:hover:not(:disabled) {
+    background: rgba(16, 185, 129, 0.18);
+    color: #10b981;
+}
+
+/* KB Picker Button */
+.kb-picker-btn {
+    position: relative;
+}
+
+.kb-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    background: #FF3B30;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+}
+
+/* Send Button */
+.chat-send-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    	background: var(--bg-secondary);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.chat-send-btn.active {
+    	background: var(--mac-accent);
+    color: white;
+}
+
+.chat-send-btn.active:hover {
+    background: #0066d6;
+    transform: scale(1.05);
+}
+
+.chat-send-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* ===== FILE CHIPS - GPT/Gemini Style ===== */
+.file-chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+}
+
+.file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--chip-bg, #f5f5f5);
+    border: 1px solid var(--chip-border, #e0e0e0);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text-primary, #1d1d1f);
+    max-width: 200px;
+    transition: all 0.15s ease;
+}
+
+.file-chip:hover {
+    background: var(--chip-hover-bg, #ebebeb);
+}
+
+.file-chip-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--chip-icon-bg, #e0e0e0);
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.file-chip-icon svg {
+    color: var(--text-secondary, #666);
+}
+
+.file-chip-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+/* Spinner for uploading */
+.file-chip-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--chip-border, #e0e0e0);
+    border-top-color: var(--accent-color, #007aff);
+    border-radius: 50%;
+    animation: chip-spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes chip-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Check icon for done */
+.file-chip-check {
+    color: #34c759;
+    flex-shrink: 0;
+}
+
+
+.file-chip-remove:hover {
+    background: var(--chip-remove-hover, rgba(0,0,0,0.08));
+    color: var(--text-primary, #1d1d1f);
+}
+
+/* Status variants */
+.file-chip.uploading {
+    opacity: 0.85;
+}
+
+.file-chip.done .file-chip-icon {
+    background: rgba(52, 199, 89, 0.15);
+}
+
+.file-chip.done .file-chip-icon svg {
+    color: #34c759;
+}
+
+.file-chip.error {
+    border-color: #ff3b30;
+    background: rgba(255, 59, 48, 0.08);
+}
+
+.file-chip.error .file-chip-icon {
+    background: rgba(255, 59, 48, 0.15);
+}
+
+.file-chip.error .file-chip-icon svg {
+    color: #ff3b30;
+}
+
+/* Dark mode support */
+[data-theme="dark"] .file-chip {
+    --chip-bg: #2c2c2e;
+    --chip-border: #3a3a3c;
+    --chip-hover-bg: #3a3a3c;
+    --chip-icon-bg: #3a3a3c;
+    --chip-remove-hover: rgba(255,255,255,0.1);
+}
+
+
+/* ===== PASTED IMAGE PREVIEW ===== */
+.pasted-image-preview {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.pasted-image-preview img {
+    max-width: 200px;
+    max-height: 150px;
+    object-fit: contain;
+    display: block;
+}
+
+.remove-pasted-image {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.remove-pasted-image:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.pasted-image-label {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    color: white;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+[data-theme="dark"] .pasted-image-preview {
+    border-color: #3a3a3c;
+}
+
+/* ===== PENDING FILES CONTAINER ===== */
+.pending-files-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Pending Image Preview */
+.pending-image-preview {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+}
+
+.pending-image-preview img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    display: block;
+}
+
+.remove-pending-file {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    opacity: 0;
+}
+
+.pending-image-preview:hover .remove-pending-file {
+    opacity: 1;
+}
+
+.remove-pending-file:hover {
+    background: rgba(239, 68, 68, 0.9);
+}
+
+/* Pending File Chip (for documents) */
+.pending-file-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 13px;
+    max-width: 180px;
+}
+
+.pending-file-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--bg-hover);
+    border-radius: 6px;
+    flex-shrink: 0;
+    color: var(--text-secondary);
+}
+
+.pending-file-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.remove-pending-file-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.remove-pending-file-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+[data-theme="dark"] .pending-image-preview {
+    border-color: #3a3a3c;
+}
+
+[data-theme="dark"] .pending-file-chip {
+    border-color: #3a3a3c;
+}

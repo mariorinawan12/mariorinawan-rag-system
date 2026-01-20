@@ -1,0 +1,21 @@
+# RunPod Docling Worker Dependencies (SHOWCASE)
+# ==============================================
+# Dependencies for PDF processing worker
+
+# RunPod SDK
+runpod>=1.6.0
+
+# Docling - PDF processing with layout detection
+docling>=2.0.0
+docling-core>=2.0.0
+
+# spaCy - Sentence splitting
+spacy>=3.7.0
+
+# Markdown parsing
+markdown-it-py>=3.0.0
+mdit-py-plugins>=0.4.0
+
+# Utilities
+numpy>=1.24.0
+Pillow>=10.0.0

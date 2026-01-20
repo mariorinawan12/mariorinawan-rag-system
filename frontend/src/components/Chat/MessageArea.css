@@ -1,0 +1,416 @@
+/* ===== CHAT CONTAINER ===== */
+.chat-view {
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 64px;
+    gap: 24px;
+    background-color: var(--bg-primary);
+    overscroll-behavior: none;
+}
+
+
+/* ===== MESSAGE BUBBLES ===== */
+.message-bubble {
+    padding: 12px 18px;
+    border-radius: 18px;
+    font-size: 15px;
+    line-height: 1.5;
+    position: relative;
+    box-sizing: border-box;
+    max-width: 75%;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+/* User message wrapper - horizontal layout */
+.user-message-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+}
+
+/* Action buttons - di samping kanan bubble */
+.message-actions {
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.user-message-wrapper:hover .message-actions {
+    opacity: 1;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    transition: all 0.15s ease;
+}
+
+.action-btn:hover {
+    background: var(--error-bg);
+    color: var(--error)
+}
+
+
+.delete-msg-btn {
+    position: absolute;
+    top: 8px;
+    right: -30px;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    color: var(--text-secondary);
+    border-radius: 4px;
+}
+
+.delete-msg-btn:hover {
+    background: var(--error-bg);
+    color: var(--error)
+}
+
+.message-bubble.user:hover .delete-msg-btn {
+    opacity: 1;
+}
+
+/* User Message - Dark Charcoal (Enterprise) */
+.message-bubble.user {
+    align-self: flex-end;
+    background-color: var(--user-bubble-bg);
+    color: var(--user-bubble-text);
+    border-radius: 18px 18px 4px 18px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.message-bubble.user p {
+    margin: 0;
+}
+
+/* AI Message - Minimal White (Enterprise) */
+.message-bubble.ai {
+    align-self: flex-start;
+    background-color: transparent;
+    color: var(--text-primary);
+     border-radius: 0;
+    box-shadow: none;
+    border: none;
+    min-width: 300px;
+}
+
+
+
+/* ===== MARKDOWN CONTENT ===== */
+.markdown-content {
+    font-size: 15px;
+    line-height: 1.7;  /* ← Lebih lega */
+    letter-spacing: -0.01em;
+}
+
+.markdown-content p {
+    margin: 0 0 16px 0;
+}
+
+.markdown-content p:last-child {
+    margin-bottom: 0;
+}
+
+.markdown-content h3,
+.markdown-content h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 16px 0 8px 0;
+    color: var(--text-primary);
+}
+
+.markdown-content ul,
+.markdown-content ol {
+    padding-left: 1.5rem;
+    margin: 8px 0;
+}
+
+.markdown-content li {
+    margin-bottom: 4px;
+}
+
+.markdown-content strong {
+    font-weight: 600;
+    color: var(--text-primary)
+}
+
+/* ===== TABLES ===== */
+.markdown-content table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    font-size: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;  /* ← Lebih rounded */
+    overflow: hidden;
+}
+
+.markdown-content th {
+    background-color: var(--bg-secondary);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.markdown-content td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-tertiary);
+}
+
+.markdown-content tr:last-child td {
+    border-bottom: none;
+}
+
+/* ===== CITATIONS - SUPERSCRIPT STYLE ===== */
+.citation-link {
+    font-size: 0.65em;
+    vertical-align: super;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    margin: 0 1px;
+}
+
+.citation-link:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* Web citation - different color */
+.citation-link.web-citation {
+    color: #10b981;
+}
+
+.citation-link.web-citation:hover {
+    color: #059669;
+}
+
+/* Image citation - orange color */
+.citation-link.img-citation {
+    color: #f59e0b;
+}
+
+.citation-link.img-citation:hover {
+    color: #d97706;
+}
+
+/* ===== SOURCES SECTION ===== */
+.sources-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.sources-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+/* Add spacing between doc and web sections */
+.sources-label:not(:first-child) {
+    margin-top: 16px;
+}
+
+.sources-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Web sources - horizontal scroll */
+.sources-list.web-sources {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+    overscroll-behavior-x: contain;
+}
+
+.sources-list.web-sources::-webkit-scrollbar {
+    height: 4px;
+}
+
+.sources-list.web-sources::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sources-list.web-sources::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 2px;
+}
+
+.source-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.source-card:hover {
+  background: var(--mac-hover);
+  border-color: var(--mac-border);
+  box-shadow: var(--shadow-md);
+}
+
+.source-card:active {
+    box-shadow: none;
+}
+
+/* Web source card - same size as doc cards */
+.source-card.web-source {
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.source-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.source-icon.web {
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.source-card.web-source:hover .source-icon.web {
+    background: rgba(16, 185, 129, 0.15);
+}
+
+.source-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.source-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--text-secondary);
+    margin-left: 4px;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.source-card:hover .source-arrow {
+    opacity: 1;
+}
+
+/* ===== TIMESTAMP ===== */
+.timestamp {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    text-align: right;
+}
+
+.message-bubble.user .timestamp {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===== LOADING / TYPING ===== */
+.cursor-blink {
+    color: var(--accent);
+    animation: blink 1s step-end infinite;
+    margin-left: 1px;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.message-bubble.ai.thinking {
+    color: var(--text-secondary);
+    font-style: italic;
+    /* min-width: 60px; */
+    background-color: var(--bg-primary);
+}
+
+/* ===== LOAD MORE ===== */
+.load-more-btn {
+    align-self: center;
+    background: transparent;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.load-more-btn:hover {
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .chat-view {
+        padding: 16px;
+    }
+
+    .message-bubble {
+        max-width: 85%;
+    }
+}
+
+.modal-citation-link.different-doc {
+    border-bottom: 1px dashed #94a3b8;
+}
+
+.modal-citation-link.different-doc:hover {
+    background-color: #e0f2fe;
+}
+/* ===== FOLLOW-UP TRIGGER ===== */
+.followup-trigger {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; margin-top: 12px;
+    background: transparent; border: 1px solid var(--border-color); border-radius: 14px;
+    font-size: 12px; font-weight: 500; color: var(--text-secondary);
+    cursor: pointer; transition: all 0.15s ease;
+}
+.followup-trigger:hover { background: var(--bg-secondary); border-color: var(--border-color); color: var(--accent); }
+

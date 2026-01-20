@@ -1,0 +1,120 @@
+/* Main Container */
+.input-area {
+    display: flex;
+    align-items: center;
+    /* Vertically center items */
+    padding: 0 16px;
+    /* Horizontal padding */
+    min-height: 96px;
+    /* Matches Sidebar Footer Height */
+    background-color: var(--bg-primary);
+
+    /* CRITICAL: Matches Sidebar Footer Border strictly */
+    border-top: 1px solid var(--border-color);
+
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+/* iOS Plus Button (Upload) */
+.btn-ios-plus {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--text-secondary);
+    /* iOS Gray Circle */
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    /* White Plus Icon */
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s, transform 0.1s;
+    padding: 0;
+    margin-bottom: 2px;
+    /* Visual tweak for alignment */
+}
+
+.btn-ios-plus:hover {
+    background-color: var(--mac-secondary);
+}
+
+.btn-ios-plus:active {
+    transform: scale(0.95);
+}
+
+.btn-ios-plus svg {
+    display: block;
+}
+
+
+/* Input Wrapper - The Pill */
+.input-wrapper-ios {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2px 16px;
+    /* Control internal spacing */
+    background-color: var(--bg-primary);
+    min-height: 38px;
+    transition: border-color 0.2s;
+}
+
+.input-wrapper-ios:focus-within {
+    border-color: var(--text-secondary);
+}
+
+
+/* Textarea inside Pill */
+.imessage-textarea {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    resize: none;
+    outline: none;
+    padding: 6px 0;
+    /* Vertical padding inside text area */
+    margin: 0;
+    max-height: 200px;
+    color: var(--text-primary);
+}
+
+.imessage-textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* iOS Send Button */
+.btn-ios-send {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.1s;
+    margin-bottom: 2px;
+}
+
+.btn-ios-send:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.btn-ios-send:disabled {
+    cursor: default;
+    opacity: 1;
+    /* Opacity handled by SVG fill color logic */
+}

@@ -1,0 +1,102 @@
+/* components/KnowledgeBase/KBFloatingBar.css */
+
+.kb-floating-bar {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    animation: floatUp 0.2s ease-out;
+}
+
+@keyframes floatUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.kb-fab-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #1d1d1f;
+    padding: 10px 16px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.kb-fab-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.kb-fab-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #007aff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.kb-fab-actions {
+    display: flex;
+    gap: 8px;
+    padding-left: 16px;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.kb-fab-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.kb-fab-btn.process {
+    background: #007aff;
+    color: #ffffff;
+}
+
+.kb-fab-btn.process:hover {
+    background: #0066d6;
+}
+
+.kb-fab-btn.delete {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.kb-fab-btn.delete:hover {
+    background: #dc2626;
+}
+
+.kb-fab-clear {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    transition: all 0.15s ease;
+}
+
+.kb-fab-clear:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}

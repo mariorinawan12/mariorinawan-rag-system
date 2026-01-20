@@ -1,0 +1,40 @@
+/* components/Chat/ChatHeader.css */
+
+.chat-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 24px;
+    background: transparent;
+    /* ← TRANSPARENT! Messages show behind */
+    pointer-events: none;
+    /* Allow clicking through empty areas */
+}
+
+.chat-header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--mac-text);
+    margin: 0;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: background 0.15s ease;
+    background: var(--bg-secondary);
+    pointer-events: auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chat-header-title:hover {
+    background: var(--bg-secondary);
+}
+
+.chat-header-chevron {
+    color: var(--mac-secondary);
+}

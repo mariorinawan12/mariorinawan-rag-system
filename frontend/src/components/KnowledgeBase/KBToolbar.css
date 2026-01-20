@@ -1,0 +1,123 @@
+/* components/KnowledgeBase/KBToolbar.css */
+.kb-toolbar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--mac-border);
+  background: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.kb-toolbar-left,
+.kb-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Breadcrumb */
+.kb-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kb-breadcrumb-sep {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.kb-breadcrumb-item {
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 14px;
+  color: var(--mac-accent);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kb-breadcrumb-item:hover {
+  background: var(--accent-bg);
+}
+
+.kb-breadcrumb-item.current {
+  color: var(--mac-text);
+  font-weight: 600;
+  cursor: default;
+}
+
+.kb-breadcrumb-item.current:hover {
+  background: transparent;
+}
+
+/* Search - Simple Input (like Sidebar) */
+.kb-search-input {
+  width: 200px;
+  height: 32px;
+  line-height: 32px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--mac-border);
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--mac-text);
+  outline: none;
+  transition: background 0.15s ease;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.kb-search-input:focus {
+  background: var(--bg-secondary);
+  border-color: var(--mac-accent);
+}
+
+.kb-search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Toolbar Buttons */
+.kb-toolbar-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--mac-border);
+  background: var(--bg-primary);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mac-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.kb-toolbar-btn:hover {
+  background: var(--mac-hover);
+  border-color: var(--text-secondary);
+}
+
+.kb-toolbar-btn.primary {
+  background: var(--mac-accent);
+  border-color: var(--mac-accent);
+  color: #ffffff;
+}
+
+.kb-toolbar-btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.kb-toolbar-btn.process-all {
+  background: linear-gradient(135deg, #FF9500 0%, #FF6B00 100%);
+  color: white;
+  border: none;
+}
+
+.kb-toolbar-btn.process-all:hover {
+  background: linear-gradient(135deg, #FF6B00 0%, #E55A00 100%);
+}

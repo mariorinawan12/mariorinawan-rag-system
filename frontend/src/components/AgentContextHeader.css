@@ -1,0 +1,92 @@
+.agent-header {
+    flex-shrink: 0;
+    height: 64px;
+    /* Matches Sidebar Header Height */
+    background-color: var(--bg-primary);
+    /* Slightly translucent like macOS */
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--mac-border);
+    /* Synchronized with Sidebar Border */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.agent-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.agent-avatar-placeholder {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #8e8e93, #636366);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.agent-text-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.1;
+}
+
+.agent-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mac-text);
+}
+
+.agent-label {
+    font-size: 11px;
+    	color: var(--mac-secondary);
+    /* iOS Gray */
+}
+
+/* Header Action Button (Context/KB) */
+.btn-header-action {
+    background: transparent;
+    border: none;
+    	color: var(--mac-accent);
+    /* iOS Blue */
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.btn-header-action:hover {
+    background-color: rgba(0, 122, 255, 0.1);
+}
+
+.btn-header-action {
+    position: relative;
+}
+.doc-count-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--mac-accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+}

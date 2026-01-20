@@ -1,0 +1,37 @@
+/* components/Chat/Chat.css */
+
+.chat-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: var(--bg-primary);
+    overflow: hidden;
+}
+
+/* Single scroll area */
+.chat-scroll-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* Sticky input - TRANSPARENT background so messages show through */
+.chat-input-sticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: transparent;
+    /* ← TRANSPARENT! */
+    padding: 16px 0;
+    margin-top: auto;
+    pointer-events: none;
+    /* Allow clicking through empty areas */
+}
+
+/* Only the actual input box receives clicks */
+.chat-input-sticky>* {
+    pointer-events: auto;
+}
