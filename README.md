@@ -26,9 +26,9 @@ Upload documents (PDF, Word, PowerPoint, text files) → Ask questions → Get a
 
 ### The Problem I Tried to Solve
 
-I wanted to build something that actually works in production, not just a localhost demo. So I deployed it on real servers and made it handle multiple users.
+I wanted to tackle the real challenges of document processing for RAG systems. The core problem: how do you reliably process messy, real-world documents (PDFs, Word, PPT, TXT) that often have broken structures, complex layouts, tables, and images - then store them in a way that LLMs can actually retrieve useful information?
 
-The tricky part was: I wanted to keep costs low while maintaining quality. So I used an API-based architecture - offload heavy ML tasks (embeddings, PDF processing) to serverless providers (RunPod, Jina). This keeps my VPS lightweight and cheap.
+I also wanted to explore LLMs beyond just text generation - using them as intelligent tools for structure fixing, query rewriting, and vision processing. The biggest challenge was processing tables and images from PDFs in a cost-efficient way. I used Docling for document understanding, but had to build custom pipelines around it to handle edge cases and optimize for both quality and speed.
 
 ### The Architecture
 
@@ -43,7 +43,6 @@ RAG Backend (Python) - document processing, vector search, LLM calls
 **Why split it?**
 - Orchestrator: lightweight, handles users/auth/files
 - RAG Backend: orchestrates ML tasks (calls APIs, no local models)
-- Total: ~700MB RAM combined (very efficient!)
 
 ### Tech I Used
 
